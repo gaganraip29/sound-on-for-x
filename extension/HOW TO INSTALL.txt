@@ -1,0 +1,33 @@
+SOUND ON FOR X
+Plays videos on X with the sound on, so you don't have to unmute each one.
+
+INSTALL (Chrome, Edge or Brave on a computer)
+
+1. Unzip this file into a folder you will keep.
+   If you delete the folder later, the extension stops working.
+2. Open the extensions page. Type this in the address bar:
+      Chrome   chrome://extensions
+      Edge     edge://extensions
+      Brave    brave://extensions
+3. Turn on "Developer mode".
+4. Click "Load unpacked" and choose the folder you unzipped
+   (the one that contains manifest.json).
+5. Refresh X.
+
+USING IT
+
+- Click once anywhere on X after opening it. Browsers don't let a page
+  play sound until you do.
+- Videos then play with sound as you scroll.
+- To go quiet, mute any video with X's own speaker button. The rest stay
+  muted until you unmute one or refresh the page.
+- To turn it off completely, use its switch on the extensions page.
+
+GOOD TO KNOW
+
+- It works on x.com in a computer browser, not in the X phone app.
+- Your browser will say it can "read and change your data on x.com". It
+  needs that to reach the video players. It collects nothing and sends
+  nothing anywhere. All the code is in unmute.js, if you want to check.
+
+Not made by or connected with X Corp.

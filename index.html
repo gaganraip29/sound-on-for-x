@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound On for X</title>
+<meta name="description" content="A free browser extension that plays X videos with the sound on as you scroll.">
+<meta name="theme-color" content="#14110c">
+<link rel="icon" href="extension/icons/32.png" sizes="32x32">
+<link rel="icon" href="extension/icons/128.png" sizes="128x128">
+<link rel="canonical" href="https://gaganraip29.github.io/sound-on-for-x/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaganraip29.github.io/sound-on-for-x/">
+<meta property="og:title" content="Sound On for X">
+<meta property="og:description" content="Stop unmuting every video. Free, for Chrome and Edge.">
+<meta property="og:image" content="https://gaganraip29.github.io/sound-on-for-x/card.png">
+<meta property="og:image:alt" content="Sound On for X: stop unmuting every video">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #14110c;
+    --lift: #221c13;
+    --text: #fff6e6;
+    --soft: #cfc3ae;
+    --amber: #ffb224;
+    --amber-hot: #ffc658;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: 400 1.125rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, .name { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  h1, h2, p, ol, ul { margin: 0; }
+  a { color: var(--amber); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--amber-hot); }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 6px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding-inline: var(--gutter); }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; }
+  .name { display: flex; align-items: center; gap: .75rem; font-weight: 600; font-size: 1.125rem; }
+  .name svg { width: 2.25rem; height: 2.25rem; flex: none; }
+
+  .hero { padding-block: clamp(2.5rem, 8vh, 5.5rem) 1rem; }
+  h1 { font-size: clamp(2.6rem, 8.2vw, 5.5rem); line-height: 1.04; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+  .lead { max-width: 33rem; margin-top: 1.5rem; font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.5; color: var(--soft); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 2.25rem; }
+  .button {
+    display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+    font: inherit; font-weight: 600; color: #17120a; background: var(--amber);
+    padding: .85rem 1.6rem; border-radius: 999px; transition: background-color .2s;
+  }
+  .button:hover { background: var(--amber-hot); color: #17120a; }
+  .note { color: var(--soft); font-size: 1rem; }
+
+  #wave { display: block; width: 100%; height: clamp(7rem, 20vw, 12rem); margin-block: 1.5rem 0; }
+
+  section { padding-block: clamp(3rem, 8vw, 5.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  section + section { padding-top: 0; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.125rem); line-height: 1.15; letter-spacing: -.015em; font-weight: 600; }
+  @media (min-width: 52rem) { section { grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem; } }
+
+  .steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 1.75rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .steps li::before {
+    content: counter(step); color: var(--amber); font-weight: 600; font-size: 1.75rem; line-height: 1.65rem;
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  .steps strong { font-weight: 600; }
+  .steps p { color: var(--soft); max-width: 34rem; }
+  .address { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .5rem; }
+  code { font: 500 1rem/1.4 "Cascadia Code", Consolas, ui-monospace, monospace; background: var(--lift); padding: .4rem .7rem; border-radius: 8px; color: var(--text); }
+  .copy { font: inherit; font-size: 1rem; font-weight: 600; color: var(--amber); background: none; border: 0; padding: .4rem .3rem; cursor: pointer; }
+  .copy:hover { color: var(--amber-hot); }
+
+  .prose { display: grid; gap: 1rem; color: var(--soft); max-width: 38rem; }
+  footer { padding-block: 0 3rem; color: var(--soft); font-size: 1rem; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="name">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#FFB224"/><path d="M20 39h12l17-15v48L32 57H20z" fill="#17120A" stroke="#17120A" stroke-width="5" stroke-linejoin="round"/><path d="M60 37.5a15 15 0 0 1 0 21M69.500 28a28.500 28.500 0 0 1 0 40" fill="none" stroke="#17120A" stroke-width="6.500" stroke-linecap="round"/></svg>
+      Sound On for X
+    </div>
+    <a href="https://github.com/gaganraip29/sound-on-for-x">GitHub</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Stop unmuting every video.</h1>
+      <p class="lead">X starts every video muted. This free extension plays them with the sound on as you scroll.</p>
+      <div class="get">
+        <a class="button" id="get" href="sound-on-for-x.zip" download>Download the ZIP</a>
+        <p class="note" id="note">For Chrome and Edge on a computer</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<canvas id="wave" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <section id="setup">
+    <h2>Set it up in a minute</h2>
+    <ol class="steps">
+      <li><div><strong>Unzip the download</strong>
+        <p>Keep the folder somewhere safe. The extension runs from it.</p></div></li>
+      <li><div><strong>Open your extensions page</strong>
+        <p>Paste this into the address bar:</p>
+        <span class="address"><code id="address">chrome://extensions</code><button class="copy" id="copy" type="button">Copy</button></span></div></li>
+      <li><div><strong>Turn on Developer mode</strong>
+        <p>It's a switch on that page.</p></div></li>
+      <li><div><strong>Click “Load unpacked” and pick the folder</strong>
+        <p>Choose the unzipped folder, the one with <span style="white-space:nowrap">manifest.json</span> in it.</p></div></li>
+      <li><div><strong>Refresh X and click once on the page</strong>
+        <p>Browsers don't let a page play sound until you click. After that, just scroll.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Want quiet?</h2>
+    <div class="prose">
+      <p>Mute any video with X's own speaker button and the rest stay muted, until you unmute one or refresh the page.</p>
+      <p>To turn it off completely, use its switch on the extensions page.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Is it safe?</h2>
+    <div class="prose">
+      <p>It collects nothing, sends nothing anywhere, and runs only on x.com. Your browser will say it can “read and change your data on x.com”, because it has to reach the video players there.</p>
+      <p>It's one short file, and you can <a href="https://github.com/gaganraip29/sound-on-for-x/blob/main/extension/unmute.js">read the code on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <footer>Not made by or connected with X Corp.</footer>
+</div>
+
+<script>
+// Fit the instructions to the visitor's device.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const ua = navigator.userAgent;
+  const phone = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  const copy = async (text, button) => {
+    const label = button.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = label), 2000);
+    } catch {
+      prompt('Copy this:', text);
+    }
+  };
+
+  if (/Edg\//.test(ua)) $('address').textContent = 'edge://extensions';
+  if (navigator.brave) $('address').textContent = 'brave://extensions';
+  $('copy').addEventListener('click', () => copy($('address').textContent, $('copy')));
+
+  if (phone) {
+    // The extension can't run on a phone, so help people get the page to their computer.
+    const send = document.createElement('button');
+    send.type = 'button';
+    send.className = 'button';
+    send.textContent = navigator.share ? 'Send to my computer' : 'Copy the link';
+    send.addEventListener('click', () => {
+      const url = location.href.split('#')[0];
+      if (navigator.share) navigator.share({ title: 'Sound On for X', url }).catch(() => {});
+      else copy(url, send);
+    });
+    $('get').replaceWith(send);
+    $('note').textContent = "It works in Chrome and Edge on a computer, so open this page there.";
+    return;
+  }
+
+  if (!/Chrome\//.test(ua)) $('note').textContent = 'Needs Chrome or Edge, so open this page there';
+  $('get').addEventListener('click', () => setTimeout(() => $('setup').scrollIntoView(), 600));
+})();
+
+// The sound wave: starts flat, like a muted video, then the sound comes on.
+(() => {
+  const canvas = document.getElementById('wave');
+  const g = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width, height, visible = true, level = still ? 1 : 0, last = 0, drift = 0;
+
+  function size() {
+    const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    width = r.width; height = r.height;
+    canvas.width = Math.round(width * d); canvas.height = Math.round(height * d);
+    g.setTransform(d, 0, 0, d, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    g.clearRect(0, 0, width, height);
+    g.fillStyle = '#ffb224';
+    const n = Math.max(40, Math.round(width / 11.6)), step = width / n, bar = step * 0.42;
+    for (let i = 0; i < n; i++) {
+      const envelope = Math.sin((Math.PI * i) / (n - 1)) ** 1.4;
+      const v = Math.abs(Math.sin(i * 0.55 + 0.7 + drift) * 0.6 + Math.sin(i * 0.21 + 1.4 - drift * 0.6) * 0.4);
+      const h = Math.max(3, envelope * v * height * level);
+      g.beginPath();
+      g.roundRect(i * step, (height - h) / 2, bar, h, bar / 2);
+      g.fill();
+    }
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (visible) {
+      if (now > 700) level += (1 - level) * dt * 1.6;
+      drift += dt * 0.35;
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('resize', size);
+  size();
+  if (!still) {
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>
